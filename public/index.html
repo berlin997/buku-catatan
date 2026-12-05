@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Catatan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">📓</span>
+          <h1>Buku Catatan</h1>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Ganti tema" aria-label="Ganti tema">🌙</button>
+      </div>
+
+      <div class="sidebar-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Cari catatan..."
+          aria-label="Cari catatan"
+        />
+        <button id="newNoteBtn" class="primary-btn">+ Catatan Baru</button>
+      </div>
+
+      <div class="notes-meta">
+        <span id="notesCount">0 catatan</span>
+      </div>
+
+      <ul id="notesList" class="notes-list" aria-label="Daftar catatan"></ul>
+    </aside>
+
+    <main class="editor-area">
+      <div class="editor-topbar">
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Buka daftar catatan">☰</button>
+        <div class="color-picker" role="group" aria-label="Warna label catatan">
+          <button class="color-dot active" data-color="default" title="Netral"></button>
+          <button class="color-dot" data-color="amber" title="Kuning"></button>
+          <button class="color-dot" data-color="emerald" title="Hijau"></button>
+          <button class="color-dot" data-color="sky" title="Biru"></button>
+          <button class="color-dot" data-color="rose" title="Merah muda"></button>
+        </div>
+        <div class="editor-actions">
+          <span id="saveStatus" class="save-status">Tersimpan</span>
+          <button id="pinBtn" class="icon-btn" title="Sematkan catatan" aria-label="Sematkan catatan">📌</button>
+          <button id="exportBtn" class="icon-btn" title="Unduh sebagai .txt" aria-label="Unduh catatan">⬇️</button>
+          <button id="deleteBtn" class="icon-btn danger" title="Hapus catatan" aria-label="Hapus catatan">🗑️</button>
+        </div>
+      </div>
+
+      <div id="editorContainer" class="editor-container">
+        <input
+          type="text"
+          id="noteTitle"
+          class="note-title-input"
+          placeholder="Judul catatan..."
+          autocomplete="off"
+        />
+        <textarea
+          id="noteBody"
+          class="note-body-input"
+          placeholder="Mulai menulis catatan Anda di sini..."
+        ></textarea>
+        <div class="editor-footer">
+          <span id="updatedAt"></span>
+          <span id="wordCount">0 kata · 0 karakter</span>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <p class="empty-emoji">📝</p>
+        <h2>Belum ada catatan dipilih</h2>
+        <p>Buat catatan baru atau pilih dari daftar di sebelah kiri.</p>
+        <button id="emptyNewBtn" class="primary-btn">+ Buat Catatan Pertama</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
